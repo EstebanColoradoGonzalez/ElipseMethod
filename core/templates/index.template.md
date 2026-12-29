@@ -1,0 +1,44 @@
+<!--
+ENTRADAS
+- El encabezado de los documentos #1 a #7 y el index.md de cada historia.
+
+CRITERIOS
+- Cada estado y fecha coincide con el encabezado del documento. Si no coincide, manda el documento.
+- "Sigue" nombra un solo flujo, y es uno que se puede empezar ya.
+- Si hay documentos por revisar, "Sigue" apunta al primero de ellos en el orden de la cadena.
+- Un documento que aún no existe aparece como "sin iniciar", sin enlace ni fecha.
+- No repite contenido de los documentos: solo dice dónde están y cómo van.
+- Todos los flujos lo actualizan al terminar.
+- Los comentarios de esta plantilla no pasan al documento.
+-->
+
+# Índice del proyecto: {{nombre_proyecto}}
+
+<!-- Fase: Definir (#1, #2), Diseñar (#3 a #6), Mapear (#7) o Construir (historias). -->
+
+- **Fase:** Definir
+- **Sigue:** definir el sistema (documento #1)
+
+## Documentos
+
+<!-- Al crear un documento, su nombre pasa a ser un enlace:
+     [Definición del sistema](./domain/definition/system-definition-document.md) -->
+
+| # | Documento | Estado | Actualizado |
+|---|-----------|--------|-------------|
+| 1 | Definición del sistema | sin iniciar | |
+| 2 | Especificación de requisitos | sin iniciar | |
+| 3 | Modelo de dominio y estado | sin iniciar | |
+| 4 | Contrato de interfaces | sin iniciar | |
+| 5 | Blueprint de arquitectura | sin iniciar | |
+| 6 | Estándares de código | sin iniciar | |
+| 7 | Mapa de historias | sin iniciar | |
+
+## Historias
+
+<!-- El detalle vive en el mapa. En curso: la que está detallada o planeada, con su enlace. Ej.:
+     - **Terminadas:** 2 de 9
+     - **En curso:** [US-003](./domain/stories/US-003-crear-item/index.md), planeada -->
+
+- **Terminadas:** aún no hay mapa de historias
+- **En curso:** ninguna
