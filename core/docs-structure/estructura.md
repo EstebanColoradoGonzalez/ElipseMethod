@@ -110,7 +110,7 @@ El estado vive en el `index.md` de cada historia, y el mapa lo refleja. Mientras
 - **`pendiente`:** sigue detallar.
 - **`detallada`:** historia aprobada; sigue planear.
 - **`planeada`:** plan aprobado; sigue implementar.
-- **`terminada`:** código y pruebas en verde; sigue la próxima historia.
+- **`terminada`:** código y pruebas en verde, y el usuario la aceptó; sigue la próxima historia.
 
 Si la corrección de un documento afecta una historia sin terminar, esta vuelve al estado anterior que corresponda.
 
@@ -121,7 +121,7 @@ El estado vive en el `index.md` de cada bug. Desde `detallada`, el mapa lo refle
 - **`reportado`:** sigue diagnosticar.
 - **`detallada`:** causa raíz e historia de corrección aprobadas; sigue planear.
 - **`planeada`:** plan aprobado; sigue implementar.
-- **`terminada`:** el bug ya no se reproduce, y el código y las pruebas están en verde.
+- **`terminada`:** el bug ya no se reproduce, el código y las pruebas están en verde, y el usuario aceptó la corrección.
 - **`descartado`:** no era un error, estaba repetido o era funcionalidad nueva. Guarda el motivo y no entra al mapa.
 
 Un bug está abierto mientras no esté `terminada` ni `descartado`. Si el error está en un documento, el bug sigue `reportado` hasta que ese documento se corrija y apruebe.
@@ -132,7 +132,8 @@ Un bug está abierto mientras no esté `terminada` ni `descartado`. Si el error 
 
 - la fase actual (Definir, Diseñar, Mapear o Construir) y qué flujo sigue;
 - los documentos #1 a #7, con enlace, estado y fecha de actualización;
-- el conteo de historias terminadas, la historia en curso y el bug abierto.
+- el conteo de historias terminadas, la historia en curso y el bug abierto;
+- "Para más adelante": lo que el usuario mencionó antes de tiempo y el flujo al que va dirigido, que lo borra al usarlo.
 
 Se crea al instalar Elipse, y **todos los flujos lo actualizan**. Un documento que aún no existe aparece como `sin iniciar`. Si el índice no coincide con un documento, manda el documento y se corrige el índice.
 

@@ -17,7 +17,7 @@ ENTRADAS
 CRITERIOS
 - El ID, el título y la épica coinciden con el mapa.
 - El estado es pendiente, detallada, planeada o terminada, y el mapa lo refleja.
-- Las fechas de detallada y planeada son las del sí del usuario; la de terminada, la del cierre en verde.
+- Cada fecha es la del sí del usuario; terminada exige además el cierre en verde.
 - Los pasos completados son los del flujo en curso; se vacían al cerrar cada flujo.
 - Solo se enlazan archivos que existen.
 - Los comentarios de esta plantilla no pasan al documento.

@@ -1,0 +1,46 @@
+# Reglas de los flujos de documento
+
+Se aplican en los flujos que producen los documentos #1 a #8. Cada flujo define `{documento}`, `{plantilla}` y `{anteriores}`.
+
+## Preparar
+
+1. **Leer el índice** (`{output-folder}/index.md`). Si no existe, crearlo desde su plantilla.
+2. **Comprobar los anteriores.** Todos los de `{anteriores}` deben estar en `aprobado`. Si alguno no lo está, detenerse e indicar cuál falta y qué flujo ejecutar.
+3. **Detectar el modo** según el encabezado de `{documento}`:
+
+   | Situación | Modo | Qué se hace |
+   |-----------|------|-------------|
+   | No existe | nuevo | Todos los bloques |
+   | `borrador`, sin fecha en `aprobado` | retomar | Desde el primer bloque que no esté en `pasos-completados` |
+   | `aprobado` | corregir | Preguntar qué cambia y por qué; solo las secciones afectadas |
+   | `por-revisar` | revisar | Solo lo que indican sus dudas abiertas |
+   | `borrador`, con fecha en `aprobado` | corregir | Seguir la corrección interrumpida |
+
+4. **Leer** la plantilla, las entradas que ella indica y las notas del índice dirigidas a este flujo.
+5. **Contar al usuario** en pocas líneas el modo, lo que ya se sabe y lo que falta.
+
+Al empezar una corrección, el documento pasa a `borrador`, conserva su fecha en `aprobado` y registra en "Dudas abiertas" qué se cambia y por qué.
+
+## Trabajar un bloque
+
+1. Escribir en el documento lo que ya se sabe por las entradas y las respuestas anteriores.
+2. Preguntar solo lo que falta, con un máximo de tres preguntas por mensaje. Si hay varias respuestas razonables, ofrecer opciones y una recomendación.
+3. Registrar en "Dudas abiertas" lo que el usuario no sabe o lo que es una hipótesis. No inventar.
+4. Mostrar un resumen del bloque y pedir confirmación. No avanzar sin ella.
+5. Agregar el step a `pasos-completados`.
+
+**Si aparece un error en un documento anterior:** guardar el avance, dejar una nota en el índice para el flujo que lo corrige, detenerse e indicar que se ejecute en un hilo nuevo.
+
+## Aprobar
+
+1. Verificar los criterios de la plantilla y el `checklist.md` del flujo. Corregir lo que falle y mostrar solo lo que necesita al usuario.
+2. Resolver las dudas abiertas, una por una. Si queda alguna, el documento sigue en `borrador`: decir cuál falta y terminar.
+3. Si fue una corrección o una revisión, mostrar qué cambió.
+4. Pedir la aprobación explícita del documento completo. Si el usuario pide cambios, aplicarlos y volver a preguntar.
+5. Con el sí: poner `aprobado` y las fechas, y vaciar `pasos-completados`.
+6. **Si algo ya aprobado cambió,** buscar lo que se apoya en ello y mostrar la lista con su motivo. Con la confirmación del usuario:
+   - **Documentos posteriores afectados:** pasan a `por-revisar`, con el cambio registrado en sus dudas abiertas.
+   - **Historias sin terminar:** vuelven al estado anterior que corresponda.
+   - **Historias terminadas:** el mapa pasa a `por-revisar` para agregar una historia nueva. Si el código no cambia, solo se anota en el `changelog.md` de la historia. Si la corrección viene de un bug abierto, no se crea otra historia: el ajuste se hace en la del bug.
+7. Actualizar el índice: estado, fecha, fase, qué sigue y notas ya usadas.
+8. Decir qué flujo sigue y sugerir un hilo nuevo.

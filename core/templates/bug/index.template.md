@@ -4,7 +4,7 @@ titulo: {{titulo}}
 origen: {{US-NNN}}
 estado: reportado
 actualizado: {{fecha}}
-reportado: {{fecha}}
+reportado:
 detallada:
 planeada:
 terminada:
@@ -20,7 +20,7 @@ CRITERIOS
 - El título describe la falla, no la solución. Ej.: La partida guardada pierde el inventario.
 - El origen es la historia que causó el bug. Queda vacío hasta el diagnóstico; si no hay, dice "ninguno".
 - El estado es reportado, detallada, planeada, terminada o descartado. Desde detallada, el mapa lo refleja.
-- Cada fecha es la del sí del usuario; la de terminada, la del cierre en verde.
+- Cada fecha es la del sí del usuario; terminada exige además el cierre en verde.
 - Los pasos completados son los del flujo en curso; se vacían al cerrar cada flujo.
 - Solo se enlazan archivos que existen.
 - Los comentarios de esta plantilla no pasan al documento.

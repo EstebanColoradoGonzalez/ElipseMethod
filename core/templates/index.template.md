@@ -9,6 +9,7 @@ CRITERIOS
 - Un documento que aún no existe aparece como "sin iniciar", sin enlace ni fecha.
 - No repite contenido de los documentos: solo dice dónde están y cómo van.
 - Todos los flujos lo actualizan al terminar.
+- Cada nota de "Para más adelante" dice a qué flujo va dirigida; ese flujo la borra al usarla.
 - Los comentarios de esta plantilla no pasan al documento.
 -->
 
@@ -44,3 +45,14 @@ CRITERIOS
 - **Terminadas:** aún no hay mapa de historias
 - **En curso:** ninguna
 - **Bug abierto:** ninguno
+
+## Para más adelante
+
+<!-- Lo que el usuario menciona antes de tiempo y otro flujo necesitará. Son preferencias o ideas, no decisiones.
+     Lo que impide aprobar el documento actual no va aquí, sino en sus dudas abiertas. Sin notas, escribir "Sin notas".
+     Ej.:
+     | Nota | Para |
+     |------|------|
+     | Prefiere Angular porque quiere aprenderlo | disenar-arquitectura | -->
+
+Sin notas
