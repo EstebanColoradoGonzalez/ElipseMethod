@@ -1,6 +1,7 @@
 <!--
 ENTRADAS
 - Notas del usuario. El archivo se crea solo si las hay.
+- En un bug, su diagnosis.md.
 
 CRITERIOS
 - Son indicaciones para construir esta historia, no requisitos nuevos.
@@ -8,7 +9,7 @@ CRITERIOS
 - Los comentarios de esta plantilla no pasan al documento.
 -->
 
-# Notas técnicas: {{US-NNN}}
+# Notas técnicas: {{id}}
 
 > Indicaciones del usuario que el plan de esta historia debe tener en cuenta.
 

@@ -1,11 +1,11 @@
 <!--
 ENTRADAS
-- El encabezado de los documentos #1 a #7 y el index.md de cada historia.
+- El encabezado de los documentos #1 a #7 y el index.md de cada historia y de cada bug.
 
 CRITERIOS
 - Cada estado y fecha coincide con el encabezado del documento. Si no coincide, manda el documento.
 - "Sigue" nombra un solo flujo, y es uno que se puede empezar ya.
-- Si hay documentos por revisar, "Sigue" apunta al primero de ellos en el orden de la cadena.
+- "Sigue" apunta a lo primero que haya, en este orden: documentos por revisar, según la cadena; bug abierto; próxima historia.
 - Un documento que aún no existe aparece como "sin iniciar", sin enlace ni fecha.
 - No repite contenido de los documentos: solo dice dónde están y cómo van.
 - Todos los flujos lo actualizan al terminar.
@@ -38,7 +38,9 @@ CRITERIOS
 
 <!-- El detalle vive en el mapa. En curso: la que está detallada o planeada, con su enlace. Ej.:
      - **Terminadas:** 2 de 9
-     - **En curso:** [US-003](./domain/stories/US-003-crear-item/index.md), planeada -->
+     - **En curso:** [US-003](./domain/stories/US-003-crear-item/index.md), planeada
+     - **Bug abierto:** [BUG-001](./domain/bugs/BUG-001-partida-sin-inventario/index.md), reportado -->
 
 - **Terminadas:** aún no hay mapa de historias
 - **En curso:** ninguna
+- **Bug abierto:** ninguno

@@ -1,6 +1,7 @@
 <!--
 ENTRADAS
 - story.md y qa.md de esta historia, aprobados, y specification.md si existe.
+- En un bug, su diagnosis.md.
 - Blueprint (#5) y estándares (#6), aprobados; modelo de dominio (#3) y contrato (#4) en lo que la historia cita.
 - Código existente y cierre de las historias terminadas relacionadas.
 
@@ -9,6 +10,7 @@ CRITERIOS DEL PLAN
 - Cada criterio (CA) está cubierto por al menos una tarea, y cada caso (QA) por una prueba.
   Si un caso no se puede automatizar, se dice por qué y cómo se comprueba.
 - Las tareas están en orden, y cada una deja algo que se puede verificar.
+- En un bug, la primera tarea es una prueba que reproduce la falla; si no se puede automatizar, se dice por qué.
 - Cada pieza nueva explica por qué no sirve una existente.
 - Lo que varias tareas necesitan se crea una sola vez.
 - Respeta el blueprint y los estándares. Si alguno está equivocado, se corrige primero ese documento.
@@ -23,7 +25,7 @@ CRITERIOS DEL CIERRE
 Los comentarios de esta plantilla no pasan al documento.
 -->
 
-# Plan: {{US-NNN}} {{titulo}}
+# Plan: {{id}} {{titulo}}
 
 > Cómo se construye [story.md](./story.md). Se aprueba antes de escribir código.
 

@@ -2,6 +2,7 @@
 ENTRADAS
 - story.md de esta historia, con sus criterios y reglas.
 - Restricciones transversales del mapa (#7).
+- En un bug, su diagnosis.md.
 
 CRITERIOS
 - Cada criterio (CA), cada regla y cada restricción transversal que aplique tiene al menos un caso.
@@ -12,7 +13,7 @@ CRITERIOS
 - Los comentarios de esta plantilla no pasan al documento.
 -->
 
-# Casos de prueba: {{US-NNN}}
+# Casos de prueba: {{id}}
 
 > Comprueban lo que promete [story.md](./story.md).
 

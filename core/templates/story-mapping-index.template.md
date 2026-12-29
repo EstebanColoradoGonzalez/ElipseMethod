@@ -13,8 +13,10 @@ ENTRADAS
 CRITERIOS
 - Cada RF está cubierto por al menos una historia, y ninguna historia carece de requisito.
 - Cada RNF está en una historia o en las restricciones transversales.
-- Las épicas siguen el recorrido de quien usa el sistema, no las capas técnicas.
+- Las épicas siguen el recorrido de quien usa el sistema, no las capas técnicas. La de estabilización es la excepción.
 - Cada historia entrega algo que se puede usar o comprobar, y no se divide en "parte visual" y "parte interna".
+- Los bugs se agregan solo en la épica de estabilización, con su ID y el requisito que se incumplía.
+  No entran a los grupos, y agregarlos no quita la aprobación del mapa.
 - Cada historia aparece en un solo grupo, y las que necesita están antes que ella.
 - La primera historia deja el sistema funcionando de punta a punta con lo mínimo.
 - Los requisitos esenciales se completan antes que los posteriores.
@@ -30,7 +32,8 @@ CRITERIOS
 ## 1. Épicas
 
 <!-- Las etapas del recorrido de quien usa el sistema, en el orden en que ocurren.
-     Ej.: | EPIC-01 | Empezar a jugar | Crear un perfil y comenzar la primera partida. | -->
+     Ej.: | EPIC-01 | Empezar a jugar | Crear un perfil y comenzar la primera partida. |
+     La épica "Estabilización" se agrega al final, con el primer bug que necesite corrección. -->
 
 | ID | Épica | Qué permite hacer |
 |----|-------|-------------------|
@@ -42,6 +45,7 @@ CRITERIOS
      Depende de: las historias que deben estar terminadas antes. Si no hay, "Ninguna".
      Estado: pendiente, detallada, planeada o terminada. Manda el index.md de la historia; aquí solo se refleja.
      El ID se enlaza a ./US-NNN-<slug>/index.md cuando la carpeta exista.
+     En la épica de estabilización, el ID es BUG-NNN y se enlaza a ../bugs/BUG-NNN-<slug>/index.md.
      Al dividir una historia, la original conserva su ID con menos alcance y las nuevas toman los números siguientes. -->
 
 ### EPIC-01: {{epica}}
@@ -53,7 +57,7 @@ CRITERIOS
 ## 3. Orden de construcción
 
 <!-- Grupos en el orden en que se construyen. Cada uno entrega algo utilizable por sí mismo.
-     La siguiente historia es siempre la primera que no esté terminada. -->
+     La siguiente historia es siempre la primera que no esté terminada, salvo que haya un bug abierto: ese va antes. -->
 
 ### Grupo 1: {{nombre_grupo}}
 

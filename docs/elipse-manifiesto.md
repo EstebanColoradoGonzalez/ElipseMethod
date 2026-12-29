@@ -26,18 +26,19 @@ Una metodología personal de desarrollo asistido por IA: guiada por especificaci
 1. **Definir** (qué se construye y por qué): definición del sistema y requisitos.
 2. **Diseñar** (cómo será por dentro y con qué reglas): modelo de dominio, contrato de interfaces, blueprint de arquitectura y estándares de código.
 3. **Mapear** (en qué historias se divide y en qué orden): mapa de historias.
-4. **Construir** (una historia a la vez): detallar → planear → implementar.
+4. **Construir** (una historia a la vez): detallar → planear → implementar. Si al probar aparece un bug: reportar → diagnosticar → planear → implementar.
 
 ## Roles
 
-- **PO**, experto en el negocio: definición, requisitos, mapa e historias.
-- **Architect**, experto en arquitectura e ingeniería de software: los cuatro documentos de diseño.
+- **PO**, experto en el negocio: definición, requisitos, mapa e historias; recibe los bugs.
+- **Architect**, experto en arquitectura e ingeniería de software: los cuatro documentos de diseño; diagnostica los bugs.
 - **Developer**, experto en implementación: planea, implementa y revisa.
 
 ## Artefactos
 
 - **Los 8 documentos:** definición del sistema, requisitos, modelo de dominio, contrato de interfaces, blueprint, estándares, mapa de historias e historias de usuario.
 - **Plan de cada historia:** tareas aprobadas y cierre de la implementación.
+- **Bugs:** reporte, diagnóstico y corrección, en una carpeta por bug.
 - **Índice general:** punto de entrada de cualquier hilo; todos los flujos lo actualizan.
 
 ## Qué toma del Método Ceiba

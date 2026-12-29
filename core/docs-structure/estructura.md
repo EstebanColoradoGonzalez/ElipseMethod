@@ -24,7 +24,7 @@ Define qué documentos construye Elipse en un proyecto, en qué orden, dónde vi
 3. **Manda la definición del sistema.** Si otro documento la contradice, prevalece ella; si está equivocada, se corrige ahí.
 4. **Los errores se corrigen en su origen.** Se corrige y aprueba de nuevo ese documento; los posteriores afectados pasan a `por-revisar`.
 5. **La plantilla manda sobre la estructura** de cada documento.
-6. **Las historias avanzan de una en una:** detallar → planear → implementar.
+6. **Las historias avanzan de una en una:** detallar → planear → implementar. **Los bugs también:** reportar → diagnosticar → planear → implementar. Mientras haya un bug abierto, no empieza otra historia.
 
 ## Árbol
 
@@ -35,10 +35,20 @@ Define qué documentos construye Elipse en un proyecto, en qué orden, dónde vi
 │   ├── definition/
 │   │   ├── system-definition-document.md
 │   │   └── requirements-specification.md
-│   └── stories/
-│       ├── story-mapping-index.md
-│       └── US-NNN-<slug>/
+│   ├── stories/
+│   │   ├── story-mapping-index.md
+│   │   └── US-NNN-<slug>/
+│   │       ├── index.md
+│   │       ├── story.md
+│   │       ├── qa.md
+│   │       ├── specification.md    (opcional)
+│   │       ├── changelog.md
+│   │       └── plan.md
+│   └── bugs/
+│       └── BUG-NNN-<slug>/
 │           ├── index.md
+│           ├── report.md
+│           ├── diagnosis.md
 │           ├── story.md
 │           ├── qa.md
 │           ├── specification.md    (opcional)
@@ -63,6 +73,24 @@ Define qué documentos construye Elipse en un proyecto, en qué orden, dónde vi
 | `changelog.md` | Registro de cambios; lo actualiza cada flujo de la historia |
 | `plan.md` | Tareas aprobadas y cierre de la implementación |
 
+## Archivos de un bug
+
+La carpeta reúne el problema y la historia que lo corrige.
+
+| Archivo | Propósito | Responsable |
+|---------|-----------|-------------|
+| `index.md` | Estado del bug, historia de origen y enlaces | Todos |
+| `report.md` | Qué falla, qué se esperaba y cómo reproducirlo | PO |
+| `diagnosis.md` | Resultado, causa raíz con evidencia y corrección propuesta | Architect |
+| `story.md` | Historia de corrección y sus criterios | Architect |
+| `qa.md` | Casos que comprueban la corrección y lo que debe seguir funcionando | Architect |
+| `specification.md` | Notas técnicas del usuario; se crea solo si hacen falta | Architect |
+| `changelog.md` | Registro de cambios; lo actualiza cada flujo del bug | Todos |
+| `plan.md` | Tareas aprobadas y cierre de la implementación | Developer |
+
+- La corrección aparece en el mapa con el ID del bug, en la épica de estabilización, que se crea con el primer bug que la necesite.
+- La historia que causó el bug solo recibe una referencia en su `changelog.md`; sigue `terminada`.
+
 ## Estados
 
 ### Documentos #1 a #7
@@ -86,13 +114,25 @@ El estado vive en el `index.md` de cada historia, y el mapa lo refleja. Mientras
 
 Si la corrección de un documento afecta una historia sin terminar, esta vuelve al estado anterior que corresponda.
 
+### Bugs
+
+El estado vive en el `index.md` de cada bug. Desde `detallada`, el mapa lo refleja.
+
+- **`reportado`:** sigue diagnosticar.
+- **`detallada`:** causa raíz e historia de corrección aprobadas; sigue planear.
+- **`planeada`:** plan aprobado; sigue implementar.
+- **`terminada`:** el bug ya no se reproduce, y el código y las pruebas están en verde.
+- **`descartado`:** no era un error, estaba repetido o era funcionalidad nueva. Guarda el motivo y no entra al mapa.
+
+Un bug está abierto mientras no esté `terminada` ni `descartado`. Si el error está en un documento, el bug sigue `reportado` hasta que ese documento se corrija y apruebe.
+
 ## Índice general
 
 `index.md` es el punto de entrada de cualquier hilo. Contiene:
 
 - la fase actual (Definir, Diseñar, Mapear o Construir) y qué flujo sigue;
 - los documentos #1 a #7, con enlace, estado y fecha de actualización;
-- el conteo de historias terminadas y la historia en curso.
+- el conteo de historias terminadas, la historia en curso y el bug abierto.
 
 Se crea al instalar Elipse, y **todos los flujos lo actualizan**. Un documento que aún no existe aparece como `sin iniciar`. Si el índice no coincide con un documento, manda el documento y se corrige el índice.
 
@@ -100,6 +140,7 @@ Se crea al instalar Elipse, y **todos los flujos lo actualizan**. Un documento q
 
 - **Archivos y carpetas:** minúsculas, guion medio, sin acentos ni espacios.
 - **Historias:** `US-NNN-<slug>/`, con tres dígitos y un slug de máximo 5 palabras.
+- **Bugs:** `BUG-NNN-<slug>/`, con las mismas reglas.
 - **Fechas:** dentro del documento, nunca en el nombre.
 
 ## Contenido temporal

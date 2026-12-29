@@ -3,12 +3,14 @@ ENTRADAS
 - Mapa de historias (#7): requisitos que cubre y dependencias.
 - Requisitos (#2), modelo de dominio (#3), contrato de interfaces (#4) y blueprint (#5), aprobados.
 - Historias terminadas de las que depende, incluido el cierre de sus planes.
+- En un bug, su report.md y su diagnosis.md.
 - Respuestas del usuario.
 
 CRITERIOS
 - Entrega valor por sí misma y se puede construir con lo que ya está terminado.
 - Cubre los requisitos que el mapa le asigna, y nada más.
 - Hay criterios para el camino principal, los fallos y los casos extremos que apliquen.
+- En un bug, el primer criterio comprueba que la falla ya no ocurre, y al menos otro, que sigue funcionando lo que ya servía.
 - Cada criterio tiene un solo resultado comprobable, sin palabras vagas como "rápido" o "correctamente".
 - Las dependencias técnicas citan ID que existen en los documentos aprobados. Si falta algo, no se inventa:
   se corrige el documento de origen.
@@ -17,7 +19,7 @@ CRITERIOS
 - Los comentarios de esta plantilla no pasan al documento.
 -->
 
-# Historia {{US-NNN}}: {{titulo}}
+# Historia {{id}}: {{titulo}}
 
 ## 1. Narrativa
 
