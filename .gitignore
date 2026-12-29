@@ -1,0 +1,8 @@
+.vscode/
+.venv/
+.claude/
+.github/
+.ceiba-metodo/
+ceiba-worktree.js
+/worktrees/
+docs/bootstrap/
