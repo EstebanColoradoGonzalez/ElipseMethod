@@ -14,7 +14,7 @@ Aún sin definir.
 
 ## Cómo se trabaja
 
-El proyecto usa el método Elipse. Se empieza con `elipse-po`, `elipse-architect` o `elipse-developer`. Si no aparecen, hay que ejecutar el instalador de Elipse.
+El proyecto usa el método Elipse. El usuario empieza con `elipse-po`, `elipse-architect` o `elipse-developer`. El agente no los ve en su lista de skills, porque solo los inicia el usuario: para saber si están instalados, comprobar que existe `.elipse/`. Si no existe, hay que ejecutar el instalador de Elipse.
 
 En cambios pequeños, sin un flujo:
 

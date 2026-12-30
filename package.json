@@ -1,0 +1,13 @@
+{
+  "name": "metodo-elipse",
+  "version": "0.1.0",
+  "description": "Método Elipse: agentes, flujos y plantillas para construir software con asistentes de IA",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "metodo-elipse": "install/install.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
