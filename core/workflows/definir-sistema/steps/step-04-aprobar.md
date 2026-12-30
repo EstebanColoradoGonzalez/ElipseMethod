@@ -12,6 +12,7 @@ Dejar la definición aprobada y el índice al día.
 
 1. Escribir la frase que resume el sistema, al inicio del documento.
 2. Aplicar "Aprobar" de las reglas de documento.
+3. Si existe `{project-root}/AGENTS.md`, poner esa misma frase en su descripción.
 
 ## SAVE CHECKPOINT
 

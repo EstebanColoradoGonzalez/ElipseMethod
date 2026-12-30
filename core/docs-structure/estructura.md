@@ -1,6 +1,6 @@
 # Estructura de documentación
 
-Define qué documentos construye Elipse en un proyecto, en qué orden, dónde viven y cómo se sabe que están terminados. `{output-folder}` es la carpeta de documentación del proyecto; las rutas se definen en la configuración central.
+Define qué documentos construye Elipse en un proyecto, en qué orden, dónde viven y cómo se sabe que están terminados. `{output-folder}` es la carpeta de documentación del proyecto y se define en la configuración. Lo que hay dentro es parte del método y no cambia entre proyectos.
 
 ## Cadena documental
 

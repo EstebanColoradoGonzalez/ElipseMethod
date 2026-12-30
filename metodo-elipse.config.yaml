@@ -1,0 +1,17 @@
+# Configuración de Elipse en este proyecto.
+# Es el único archivo de .elipse/ que se edita a mano. Al actualizar Elipse se conserva.
+
+# Cómo quieres que te llamen los agentes.
+user_name: ""
+
+# Idioma de la conversación y de los documentos: Español o Inglés.
+communication_language: "Español"
+document_output_language: "Español"
+
+# Carpeta de documentación. {project-root} es la raíz del proyecto.
+output_folder: "{project-root}/docs"
+
+# Modelo de los agentes en GitHub Copilot. Vacío: el que esté elegido en el chat.
+# Acepta varios nombres separados por comas: se usa el primero disponible y, si no hay ninguno, Auto.
+# Si lo cambias, ejecuta la actualización de Elipse para aplicarlo.
+copilot_model: ""

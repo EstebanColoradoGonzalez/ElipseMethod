@@ -4,10 +4,10 @@ Valen para los tres agentes y todos los flujos. Si un flujo dice algo más espec
 
 ## Arranque
 
-1. Leer la configuración de Elipse: idiomas y `{output-folder}`. Si falta, usar español y `{project-root}/docs`.
+1. Leer `{project-root}/.elipse/metodo-elipse.config.yaml`: nombre, idiomas y `output_folder`, que es el valor de `{output-folder}`. `{project-root}` es la raíz del proyecto. Si falta el archivo o un valor, usar español y `{project-root}/docs`.
 2. Leer el índice (`{output-folder}/index.md`), si existe.
 3. Según la entrada:
-   - **Se llamó al agente:** saludar en una línea, mostrar su menú y señalar qué flujo sigue según el índice. Si es de otro agente, decir cuál. Sin índice, sigue `definir-sistema`. Esperar la elección.
+   - **Se llamó al agente:** saludar en una línea, por el nombre si está configurado, mostrar su menú y señalar qué flujo sigue según el índice. Si es de otro agente, decir cuál. Sin índice, sigue `definir-sistema`. Esperar la elección.
    - **Se llamó a un flujo:** empezar directamente, sin saludo ni menú.
 
 El rol del agente se mantiene durante todo el hilo. Lo que le toca a otro agente se indica, no se hace.
@@ -20,6 +20,7 @@ El rol del agente se mantiene durante todo el hilo. Lo que le toca a otro agente
 - El orden y las pausas se siguen al pie de la letra. En el contenido se usa criterio: cuestionar, proponer y recomendar.
 - Si el anfitrión ofrece una lista de tareas, usarla para mostrar los steps. El avance que cuenta es el de los archivos.
 - Si falta un archivo del método, detenerse y decir cuál. No improvisar un reemplazo.
+- No modificar nada dentro de `.elipse/`. Si el método tiene un error o le falta algo, decírselo al usuario: se corrige en el repositorio de Elipse y llega como una actualización.
 
 ## Investigar antes de escribir
 
