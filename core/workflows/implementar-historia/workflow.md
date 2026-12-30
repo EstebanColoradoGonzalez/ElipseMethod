@@ -17,7 +17,6 @@ description: Construye, prueba y revisa una historia o un bug según su plan
 
 ## RULES
 
-- Cargar un step a la vez, leerlo completo y seguir su `nextStepFile`. No saltar ninguno.
 - Marcar cada tarea en el plan en cuanto termina y está probada.
 - Si el plan necesita un cambio pequeño, hacerlo y anotarlo en "Desviaciones". Si cambia el enfoque, el alcance o las dependencias, detenerse y consultar al usuario.
 - Si un documento está equivocado, dejar una nota en el índice para el flujo que lo corrige y detenerse.

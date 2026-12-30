@@ -17,7 +17,6 @@ description: Prepara la siguiente historia con sus criterios y casos de prueba
 
 ## RULES
 
-- Cargar un step a la vez, leerlo completo y seguir su `nextStepFile`. No saltar ninguno.
 - Escribir en los archivos antes de cada confirmación.
 - No decidir tecnología ni cómo se programa. Las indicaciones técnicas del usuario van en `specification.md`.
 - Una historia `terminada` no se modifica: si faltaba definición, va una historia nueva en el mapa; si algo falla, es un bug.

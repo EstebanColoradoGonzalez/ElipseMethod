@@ -17,7 +17,6 @@ description: Encuentra la causa raíz de un bug y prepara la historia que lo cor
 
 ## RULES
 
-- Cargar un step a la vez, leerlo completo y seguir su `nextStepFile`. No saltar ninguno.
 - No modificar el código del sistema. Los datos o scripts para investigar van en `{output-folder}/temp/`.
 - No investigar con datos reales de otras personas ni ejecutar acciones que los cambien.
 - Escribir en `diagnosis.md` cada hallazgo en cuanto se comprueba.

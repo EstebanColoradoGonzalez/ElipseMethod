@@ -17,7 +17,6 @@ description: Define la información del sistema, sus relaciones y sus estados
 
 ## RULES
 
-- Cargar un step a la vez, leerlo completo y seguir su `nextStepFile`. No saltar ninguno.
 - Escribir en el documento antes de cada confirmación.
 - Si aparecen tecnologías o ideas de otro documento, anotarlas en "Para más adelante" del índice.
 

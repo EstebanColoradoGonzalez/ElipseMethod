@@ -17,7 +17,6 @@ description: Acuerda las reglas y los comandos del código
 
 ## RULES
 
-- Cargar un step a la vez, leerlo completo y seguir su `nextStepFile`. No saltar ninguno.
 - Escribir en el documento antes de cada confirmación.
 - No crear archivos de configuración ni código: los crea la primera historia, según este documento.
 

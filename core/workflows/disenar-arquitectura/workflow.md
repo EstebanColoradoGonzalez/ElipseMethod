@@ -17,7 +17,6 @@ description: Elige la tecnología y divide el sistema en componentes
 
 ## RULES
 
-- Cargar un step a la vez, leerlo completo y seguir su `nextStepFile`. No saltar ninguno.
 - Escribir en el documento antes de cada confirmación.
 - Decidir de a una lo que condiciona al resto: opciones, costos y recomendación. Registrar cada una como ADR en cuanto se tome.
 - No detallar clases ni funciones: se deciden en el plan de cada historia.

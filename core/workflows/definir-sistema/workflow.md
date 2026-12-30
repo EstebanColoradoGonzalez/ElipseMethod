@@ -17,7 +17,6 @@ description: Define qué es el sistema, para quién y dentro de qué límites
 
 ## RULES
 
-- Cargar un step a la vez, leerlo completo y seguir su `nextStepFile`. No saltar ninguno.
 - Escribir en el documento antes de cada confirmación.
 - Si el usuario menciona tecnologías o ideas de otro documento, anotarlas en "Para más adelante" del índice.
 

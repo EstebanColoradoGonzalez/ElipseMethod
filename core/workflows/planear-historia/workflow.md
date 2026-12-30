@@ -17,7 +17,6 @@ description: Convierte una historia o un bug en un plan de tareas
 
 ## RULES
 
-- Cargar un step a la vez, leerlo completo y seguir su `nextStepFile`. No saltar ninguno.
 - No escribir ni modificar código en este flujo.
 - Si un documento está equivocado o incompleto, guardar el avance, dejar una nota en el índice para el flujo que lo corrige y detenerse.
 - Si una nota de `specification.md` contradice un estándar o el blueprint, se corrige primero ese documento.

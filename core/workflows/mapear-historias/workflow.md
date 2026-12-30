@@ -17,7 +17,6 @@ description: Divide los requisitos en historias y las ordena
 
 ## RULES
 
-- Cargar un step a la vez, leerlo completo y seguir su `nextStepFile`. No saltar ninguno.
 - Escribir en el documento antes de cada confirmación.
 - No detallar criterios ni crear carpetas de historias: eso es de `detallar-historia`. Lo que el usuario adelante se anota en "Para más adelante" del índice.
 - Una historia `terminada` no se modifica. Lo que falte se agrega como historia nueva, con una referencia entre ambas.

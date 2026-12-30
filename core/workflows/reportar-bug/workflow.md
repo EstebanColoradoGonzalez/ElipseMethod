@@ -17,7 +17,6 @@ description: Registra algo que falla, con lo necesario para reproducirlo
 
 ## RULES
 
-- Cargar un step a la vez, leerlo completo y seguir su `nextStepFile`. No saltar ninguno.
 - No buscar la causa, no leer el código y no proponer soluciones.
 - No volver a preguntar lo que el usuario ya dijo.
 - Un solo bug abierto a la vez, y uno por reporte.

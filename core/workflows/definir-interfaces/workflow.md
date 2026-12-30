@@ -17,7 +17,6 @@ description: Define qué recibe y qué responde el sistema en cada interacción
 
 ## RULES
 
-- Cargar un step a la vez, leerlo completo y seguir su `nextStepFile`. No saltar ninguno.
 - Escribir en el documento antes de cada confirmación.
 - Si aparecen tecnologías, detalles visuales o ideas de otro documento, anotarlos en "Para más adelante" del índice.
 
