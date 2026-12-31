@@ -41,11 +41,12 @@ Al crear `{documento}` o cambiar su estado, actualizar su fila en el índice en 
 1. Verificar los criterios de la plantilla y el `checklist.md` del flujo. Corregir lo que falle y mostrar solo lo que necesita al usuario.
 2. Resolver las dudas abiertas con el usuario, una por una. El agente no las cierra por su cuenta. Si queda alguna, el documento sigue en `borrador`: decir cuál falta y terminar.
 3. Si fue una corrección o una revisión, mostrar qué cambió.
-4. Pedir la aprobación explícita del documento completo. Si el usuario pide cambios, aplicarlos y volver a preguntar.
-5. Con el sí: poner `aprobado` y las fechas, y vaciar `pasos-completados`.
-6. **Si algo ya aprobado cambió,** buscar lo que se apoya en ello y mostrar la lista con su motivo. Con la confirmación del usuario:
+4. Si la revisión cambió algo ya confirmado, pedir primero la confirmación de ese cambio, en un mensaje aparte.
+5. Pedir la aprobación explícita del documento completo en un mensaje titulado **Aprobación final**, que diga qué pasa al aprobar. Si el usuario pide cambios, aplicarlos y volver a preguntar.
+6. Con el sí: poner `aprobado` y las fechas, y vaciar `pasos-completados`.
+7. **Si algo ya aprobado cambió,** buscar lo que se apoya en ello y mostrar la lista con su motivo. Con la confirmación del usuario:
    - **Documentos posteriores afectados:** pasan a `por-revisar`, con el cambio registrado en sus dudas abiertas.
    - **Historias sin terminar:** vuelven al estado anterior que corresponda.
    - **Historias terminadas:** el mapa pasa a `por-revisar` para agregar una historia nueva. Si el código no cambia, solo se anota en el `changelog.md` de la historia. Si la corrección viene de un bug abierto, no se crea otra historia: el ajuste se hace en la del bug.
-7. Actualizar el índice: estado, fecha, fase, qué sigue y notas ya usadas.
-8. Decir qué flujo sigue y sugerir un hilo nuevo.
+8. Actualizar el índice: estado, fecha, fase, qué sigue y notas ya usadas.
+9. Decir qué flujo sigue y sugerir un hilo nuevo.
