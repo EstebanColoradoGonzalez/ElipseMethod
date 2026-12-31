@@ -30,8 +30,9 @@ Al crear `{documento}` o cambiar su estado, actualizar su fila en el índice en 
 1. Escribir en el documento lo que ya se sabe por las entradas y las respuestas anteriores.
 2. Preguntar solo lo que falta, con un máximo de tres preguntas por mensaje. Si hay varias respuestas razonables, ofrecer opciones y una recomendación.
 3. Registrar en "Dudas abiertas" lo que el usuario no sabe o lo que es una hipótesis. No inventar.
-4. Mostrar un resumen del bloque, pedir confirmación y terminar el mensaje ahí. Responder preguntas no es confirmar: si las respuestas cambian el bloque, actualizarlo y volver a pedirla.
-5. Solo cuando el usuario confirme ese resumen, agregar el step a `pasos-completados`. Nunca en el mismo turno en que se escribió el bloque.
+4. Antes de pedir la confirmación, resolver las dudas del bloque que el usuario pueda responder, aunque haga falta otra ronda de preguntas.
+5. Mostrar un resumen del bloque, pedir confirmación y terminar el mensaje ahí. Responder preguntas no es confirmar: si las respuestas cambian el bloque, actualizarlo y volver a pedirla.
+6. Solo cuando el usuario confirme ese resumen, agregar el step a `pasos-completados`. Nunca en el mismo turno en que se escribió el bloque.
 
 **Si aparece un error en un documento anterior:** guardar el avance, dejar una nota en el índice para el flujo que lo corrige, detenerse e indicar que se ejecute en un hilo nuevo.
 
