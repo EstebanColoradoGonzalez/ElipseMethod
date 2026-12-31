@@ -9,7 +9,7 @@ CRITERIOS
 - Un documento que aún no existe aparece como "sin iniciar", sin enlace ni fecha.
 - No repite contenido de los documentos: solo dice dónde están y cómo van.
 - Todos los flujos lo actualizan al terminar.
-- Cada nota de "Para más adelante" dice a qué flujo va dirigida; ese flujo la borra al usarla.
+- Cada nota de "Para más adelante" va dirigida a un solo flujo, por su nombre. Si sirve a varios, se escribe una para cada uno. Ese flujo la borra al usarla.
 - Los comentarios de esta plantilla no pasan al documento.
 -->
 

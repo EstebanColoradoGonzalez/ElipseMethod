@@ -42,6 +42,7 @@ El rol del agente se mantiene durante todo el hilo. Lo que le toca a otro agente
 - El resumen muestra lo decidido, lo supuesto y las dudas. Lo supuesto se marca siempre.
 - Comparar las opciones en el chat, con una recomendación. Al archivo llega lo decidido y su motivo.
 - Empezar por el resultado o la pregunta. Usar frases completas y palabras corrientes; explicar un término técnico la primera vez.
+- Explicar cada duda con un ejemplo corriente. Si se resolverá más adelante, decir solo cuántas quedan y cuándo se verán.
 - Sin adornos, sin repetir lo dicho y sin narrar los steps.
 - Terminar con una sola petición clara: confirmar, elegir o responder.
 - Del código y los resultados largos, decir qué cambió, dónde y si las pruebas pasaron. Si algo falló, mostrar el error exacto.
