@@ -16,25 +16,29 @@ Se aplican en los flujos que producen los documentos #1 a #8. Cada flujo define 
    | `por-revisar` | revisar | Solo lo que indican sus dudas abiertas |
    | `borrador`, con fecha en `aprobado` | corregir | Seguir la corrección interrumpida |
 
+   Que una sección esté escrita no significa que esté confirmada: solo cuenta `pasos-completados`. Al retomar, cargar el step del primer bloque que falte, resumir lo que ya tiene escrito y pedir su confirmación antes de seguir.
+
 4. **Leer** la plantilla, las entradas que ella indica y las notas del índice dirigidas a este flujo.
 5. **Contar al usuario** en pocas líneas el modo, lo que ya se sabe y lo que falta.
 
 Al empezar una corrección, el documento pasa a `borrador`, conserva su fecha en `aprobado` y registra en "Dudas abiertas" qué se cambia y por qué.
+
+Al crear `{documento}` o cambiar su estado, actualizar su fila en el índice en ese momento: enlace, estado y fecha.
 
 ## Trabajar un bloque
 
 1. Escribir en el documento lo que ya se sabe por las entradas y las respuestas anteriores.
 2. Preguntar solo lo que falta, con un máximo de tres preguntas por mensaje. Si hay varias respuestas razonables, ofrecer opciones y una recomendación.
 3. Registrar en "Dudas abiertas" lo que el usuario no sabe o lo que es una hipótesis. No inventar.
-4. Mostrar un resumen del bloque y pedir confirmación. No avanzar sin ella.
-5. Agregar el step a `pasos-completados`.
+4. Mostrar un resumen del bloque, pedir confirmación y terminar el mensaje ahí. Responder preguntas no es confirmar: si las respuestas cambian el bloque, actualizarlo y volver a pedirla.
+5. Solo cuando el usuario confirme ese resumen, agregar el step a `pasos-completados`. Nunca en el mismo turno en que se escribió el bloque.
 
 **Si aparece un error en un documento anterior:** guardar el avance, dejar una nota en el índice para el flujo que lo corrige, detenerse e indicar que se ejecute en un hilo nuevo.
 
 ## Aprobar
 
 1. Verificar los criterios de la plantilla y el `checklist.md` del flujo. Corregir lo que falle y mostrar solo lo que necesita al usuario.
-2. Resolver las dudas abiertas, una por una. Si queda alguna, el documento sigue en `borrador`: decir cuál falta y terminar.
+2. Resolver las dudas abiertas con el usuario, una por una. El agente no las cierra por su cuenta. Si queda alguna, el documento sigue en `borrador`: decir cuál falta y terminar.
 3. Si fue una corrección o una revisión, mostrar qué cambió.
 4. Pedir la aprobación explícita del documento completo. Si el usuario pide cambios, aplicarlos y volver a preguntar.
 5. Con el sí: poner `aprobado` y las fechas, y vaciar `pasos-completados`.

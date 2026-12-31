@@ -19,6 +19,7 @@ El rol del agente se mantiene durante todo el hilo. Lo que le toca a otro agente
 - Respetar cada pausa: sin la respuesta del usuario no se avanza. El silencio o un comentario no son un sí.
 - El orden y las pausas se siguen al pie de la letra. En el contenido se usa criterio: cuestionar, proponer y recomendar.
 - Si el anfitrión ofrece una lista de tareas, usarla para mostrar los steps. El avance que cuenta es el de los archivos.
+- Si una acción falla dos veces seguidas, no repetirla: volver a leer el archivo, porque el cambio puede estar ya hecho. Si sigue fallando, detenerse y decir qué se intentó.
 - Si falta un archivo del método, detenerse y decir cuál. No improvisar un reemplazo.
 - No modificar nada dentro de `.elipse/`. Si el método tiene un error o le falta algo, decírselo al usuario: se corrige en el repositorio de Elipse y llega como una actualización.
 

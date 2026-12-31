@@ -27,22 +27,33 @@ El agente te saluda, muestra su menú y dice qué flujo sigue. También puedes l
 |-----|----------|----------|
 | `.elipse/` | El método, los skills, la configuración y el registro de la instalación | No |
 | `.claude/skills/elipse-*`, `.github/agents/elipse-*`, `.github/skills/elipse-*` | Los comandos y agentes que ves en cada anfitrión | No |
+| `elipse.code-workspace` | Abrir el proyecto en VS Code sin ver los archivos del método | No |
 | `AGENTS.md` y `CLAUDE.md` | Lo que el agente lee en toda conversación. Se edita `AGENTS.md` | Sí |
 | `docs/` | La documentación de tu proyecto | Sí |
 | Tus propios skills | Se crean con `elipse-crear-skill`; su nombre no empieza por `elipse-` | Sí |
 
 Como el método no va a Git, al clonar el proyecto en otro equipo hay que ejecutar el instalador.
 
+## Abrir en VS Code
+
+Abre `elipse.code-workspace` con **File > Open Workspace from File**; el instalador también ofrece abrirlo. Si abres la carpeta, VS Code avisa que hay un workspace.
+
+Solo oculta los archivos de Elipse: tus skills y la configuración siguen a la vista. Para ver uno oculto, cambia su valor a `false` en ese archivo; la actualización lo respeta. Es opcional: Elipse funciona igual si abres la carpeta.
+
 ## Configurar
 
 Edita `.elipse/metodo-elipse.config.yaml`. Es el único archivo de `.elipse/` que se cambia a mano. Si cambias el modelo de Copilot, ejecuta la actualización.
+
+**Si el modelo de Copilot viene de una extensión,** escribe su nombre y su identificador, porque los modos Local y Copilot lo buscan distinto: `nombre (proveedor), proveedor/identificador`. El modo Copilot necesita además el ajuste `chat.agentHost.byokModels.enabled`.
+
+VS Code pone el modelo al elegir el agente. Antes del primer mensaje, mira que el selector muestre el correcto; si no, vuelve a elegir el agente.
 
 ## Actualizar, cambiar de anfitrión o desinstalar
 
 Trae la última versión de este repositorio y ejecuta el mismo comando en tu proyecto: te ofrece las tres opciones.
 
 - **Actualizar** conserva tu configuración, tus documentos y tus skills. Si hay cambios a mano en el método, los lista y pregunta antes de reemplazarlos.
-- **Desinstalar** borra `.elipse/`, con su configuración, y las entradas `elipse-*`. Lo tuyo se queda.
+- **Desinstalar** borra `.elipse/`, con su configuración, y las entradas `elipse-*`. El workspace se borra solo si no tiene ajustes tuyos. Lo tuyo se queda.
 
 Los cambios al método se hacen en este repositorio, no en cada proyecto.
 

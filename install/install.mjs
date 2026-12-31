@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIG = '.elipse/metodo-elipse.config.yaml';
 const LOCK = '.elipse/metodo-elipse.lock';
+const WORKSPACE = 'elipse.code-workspace';
 const IGNORE_START = '# >>> Elipse (bloque generado, no editar)';
 const IGNORE_END = '# <<< Elipse';
 const HOST_NAMES = { claude: 'Claude Code', copilot: 'GitHub Copilot' };
@@ -288,13 +289,69 @@ function updateIgnore(target, hosts) {
     else fs.rmSync(file);
     return;
   }
-  const block = [IGNORE_START, '/.elipse/'];
+  const block = [IGNORE_START, '/.elipse/', `/${WORKSPACE}`];
   if (hosts.includes('claude')) block.push('/.claude/skills/elipse-*/');
   if (hosts.includes('copilot')) block.push('/.github/agents/elipse-*.agent.md', '/.github/skills/elipse-*/');
   block.push(IGNORE_END);
   const before = rest.trim() ? rest.replace(/(\r?\n)*$/, eol + eol) : '';
   const text = before + block.join(eol) + eol;
   if (text !== raw) fs.writeFileSync(file, text);
+}
+
+// What the VS Code workspace hides: only Elipse files, never the configuration or the user's skills.
+const HIDDEN = /^(\.elipse\/|\.claude\/skills\/elipse-\*$|\.github\/(skills|agents)\/elipse-\*$)/;
+
+function hiddenPaths(files, hosts) {
+  const folders = [...files.keys()].filter((n) => n.startsWith('.elipse/')).map((n) => n.split('/').slice(0, 2).join('/'));
+  const hidden = [...new Set(folders)].sort();
+  hidden.push(LOCK);
+  if (hosts.includes('claude')) hidden.push('.claude/skills/elipse-*');
+  if (hosts.includes('copilot')) hidden.push('.github/agents/elipse-*', '.github/skills/elipse-*');
+  return hidden;
+}
+
+const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+// Returns null when the file cannot be edited safely (comments, invalid JSON, unexpected shape).
+function readWorkspace(file) {
+  try {
+    const data = JSON.parse(readText(file));
+    const settings = data?.settings ?? {};
+    const valid = isObject(data) && isObject(settings) && isObject(settings['files.exclude'] ?? {});
+    return valid ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+// Other tools and the user also write here, so only Elipse entries change. Pass null to remove them.
+function updateWorkspace(target, hidden) {
+  const file = path.join(target, WORKSPACE);
+  const exists = fs.existsSync(file);
+  if (!exists && !hidden) return { created: false };
+  const data = exists ? readWorkspace(file) : { folders: [{ path: '.' }] };
+  if (!data) return { created: false, unreadable: true };
+  const before = JSON.stringify(data);
+
+  data.settings ??= {};
+  const exclude = (data.settings['files.exclude'] ??= {});
+  for (const name of Object.keys(exclude)) {
+    const ownChoice = hidden && name === CONFIG;
+    if (HIDDEN.test(name) && !hidden?.includes(name) && !ownChoice) delete exclude[name];
+  }
+  // An entry the user set to false stays that way.
+  for (const name of hidden ?? []) if (!(name in exclude)) exclude[name] = true;
+
+  if (!hidden) {
+    if (!Object.keys(exclude).length) delete data.settings['files.exclude'];
+    if (!Object.keys(data.settings).length) delete data.settings;
+    if (JSON.stringify(data) === JSON.stringify({ folders: [{ path: '.' }] })) {
+      fs.rmSync(file);
+      return { created: false };
+    }
+  }
+  if (!exists || JSON.stringify(data) !== before) fs.writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`);
+  return { created: !exists, kept: !hidden };
 }
 
 // Creates the files that belong to the user, only when missing. Returns advice for those that exist.
@@ -394,13 +451,26 @@ function apply(target, lock, next, hosts, version) {
   const obsolete = Object.keys(lock?.files ?? {}).filter((name) => !next.has(name));
   obsolete.forEach((name) => removeFile(target, name));
   updateIgnore(target, hosts);
+  const workspace = updateWorkspace(target, hiddenPaths(next, hosts));
   // The lock goes last: if something fails before, running again completes the job.
   const files = Object.fromEntries([...next].map(([name, content]) => [name, hash(content)]).sort());
   writeFile(target, LOCK, `${JSON.stringify({ version, date: new Date().toISOString(), hosts, files }, null, 2)}\n`);
-  return { written, removed: obsolete.length };
+  return { written, removed: obsolete.length, workspace };
 }
 
-function finish(target, hosts, advice) {
+// Runs last and only in a real terminal: reusing the window closes it.
+async function offerWorkspace(target, args, prompt, workspace) {
+  if (!workspace.created) return;
+  const hasCode = run(process.platform === 'win32' ? 'where' : 'which', ['code']).status === 0;
+  if (args.yes || !process.stdin.isTTY || !hasCode) return say(`\nEn VS Code, abre el proyecto con ${WORKSPACE}.`);
+  if (await prompt.confirm(`\n¿Abrir ${WORKSPACE} en VS Code ahora? Si estás en su terminal, se cierra.`)) {
+    const result = run(`code -r ${WORKSPACE}`, [], { cwd: target, shell: true });
+    if (result.status !== 0) say(`No se pudo abrir. Hazlo desde VS Code, con File > Open Workspace from File.`);
+  }
+}
+
+function finish(target, hosts, advice, workspace) {
+  if (workspace.unreadable) advice.push(`No se pudo leer ${WORKSPACE} (¿tiene comentarios?) y no se tocó. Si lo borras y actualizas Elipse, se crea de nuevo.`);
   for (const folder of ignoredFolders(target, hosts)) {
     advice.push(`Git ignora ${folder}/ completo: los skills que crees para el proyecto no se guardarían en el repositorio. Revisa tu .gitignore.`);
   }
@@ -461,6 +531,7 @@ async function install(target, args, prompt, version) {
   if (hosts.includes('copilot')) say(`  .github/            ${count('.github/agents/')} agentes y ${count('.github/skills/')} skills elipse-*`);
   if (own.some(isNew)) say(`  ${own.filter(isNew).join(', ')}`);
   say('  .gitignore          un bloque de Elipse');
+  if (isNew(WORKSPACE)) say(`  ${WORKSPACE}, para abrir el proyecto en VS Code sin ver los archivos del método`);
   if (!own.every(isNew)) say(`Ya existen y no se tocan: ${own.filter((n) => !isNew(n)).join(', ')}`);
 
   await confirmConflicts(findConflicts(target, null, next), args, prompt, 'instalar');
@@ -468,10 +539,11 @@ async function install(target, args, prompt, version) {
 
   writeFile(target, CONFIG, buildConfig(config));
   const { advice } = createProjectFiles(target, hosts, docs, project);
-  apply(target, null, next, hosts, version);
+  const { workspace } = apply(target, null, next, hosts, version);
   say(`\nListo: Elipse ${version} quedó instalado.`);
-  finish(target, hosts, advice);
+  finish(target, hosts, advice, workspace);
   say(`\n${startHint(hosts)}`);
+  await offerWorkspace(target, args, prompt, workspace);
 }
 
 async function update(target, args, prompt, version, lock, hosts) {
@@ -492,23 +564,26 @@ async function update(target, args, prompt, version, lock, hosts) {
   if (hosts.some((h) => !lock.hosts.includes(h))) {
     advice.push(...createProjectFiles(target, hosts, docsFolder(config), path.basename(target)).advice);
   }
-  const { written, removed } = apply(target, lock, next, hosts, version);
+  const { written, removed, workspace } = apply(target, lock, next, hosts, version);
   say(`\nListo: Elipse ${version}, para ${hosts.map((h) => HOST_NAMES[h]).join(' y ')}. ${written} archivos escritos y ${removed} quitados.`);
-  finish(target, hosts, advice);
+  finish(target, hosts, advice, workspace);
+  await offerWorkspace(target, args, prompt, workspace);
 }
 
 async function uninstall(target, args, prompt, lock) {
   const known = new Set([...Object.keys(lock.files), CONFIG, LOCK]);
   const extra = walk(path.join(target, '.elipse')).map((f) => path.relative(target, f).replaceAll('\\', '/')).filter((n) => !known.has(n));
   await confirmConflicts([...new Set([...findConflicts(target, lock, new Map()), ...extra])].sort(), args, prompt, 'desinstalar');
-  say('\nSe va a borrar .elipse/, con su configuración, y las entradas elipse-* de los anfitriones.');
+  say('\nSe va a borrar .elipse/, con su configuración, las entradas elipse-* de los anfitriones y lo de Elipse en el workspace.');
   say('No se tocan tu documentación, tus skills, AGENTS.md ni CLAUDE.md.');
   if (!args.yes && !(await prompt.confirm('¿Desinstalar?'))) throw new Stop('No se cambió nada.', 0);
   const outside = Object.keys(lock.files).filter((name) => !name.startsWith('.elipse/'));
   outside.forEach((name) => removeFile(target, name));
   updateIgnore(target, null);
+  const workspace = updateWorkspace(target, null);
   fs.rmSync(path.join(target, '.elipse'), { recursive: true, force: true });
   say('\nListo: Elipse se desinstaló. AGENTS.md todavía lo menciona; ajústalo si no vas a volver a usarlo.');
+  if (workspace.kept || workspace.unreadable) say(`${WORKSPACE} se conserva porque tiene ajustes que no son de Elipse. Git ya no lo ignora.`);
 }
 
 // ---------------------------------------------------------------- main
