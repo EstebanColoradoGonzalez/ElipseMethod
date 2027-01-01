@@ -16,7 +16,8 @@ Conocer lo que ya existe y las reglas que aplican, y dejarlo escrito en el plan.
 4. **Reutilización:** buscar por concepto, no solo por nombre, lo que las tareas van a necesitar. Mirar también qué necesitarán varias tareas, para crearlo una sola vez.
 5. **Estándares:** elegir las reglas que esta historia pone en juego. Si el código existente las contradice, se sigue el estándar y se anota.
 6. **En un bug:** comprobar en el código la causa que indica `diagnosis.md`. Si no coincide, detenerse e indicar `diagnosticar-bug`.
-7. Crear `{plan}` desde `{plantilla}` y completar las secciones 2 y 3.
+7. **Equipo:** comprobar qué herramientas y versiones faltan en el equipo, y anotar en los riesgos qué debe instalar el usuario.
+8. Crear `{plan}` desde `{plantilla}` y completar las secciones 2 y 3.
 
 ## SAVE CHECKPOINT
 

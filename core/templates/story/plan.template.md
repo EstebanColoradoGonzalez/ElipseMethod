@@ -10,6 +10,7 @@ CRITERIOS DEL PLAN
 - Cada criterio (CA) está cubierto por al menos una tarea, y cada caso (QA) por una prueba.
   Si un caso no se puede automatizar, se dice por qué y cómo se comprueba.
 - Las tareas están en orden, y cada una deja algo que se puede verificar.
+- Ninguna tarea deja una decisión para quien implementa: los formatos, valores fijos y textos exactos están escritos en el plan.
 - En un bug, la primera tarea es una prueba que reproduce la falla; si no se puede automatizar, se dice por qué.
 - Cada pieza nueva explica por qué no sirve una existente.
 - Lo que varias tareas necesitan se crea una sola vez.

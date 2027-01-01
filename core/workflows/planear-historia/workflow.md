@@ -18,6 +18,7 @@ description: Convierte una historia o un bug en un plan de tareas
 ## RULES
 
 - No escribir ni modificar código en este flujo.
+- El plan se escribe en `{plan}` con la plantilla completa desde el paso 2. Un resumen o borrador en otro lugar no lo reemplaza.
 - Si un documento está equivocado o incompleto, guardar el avance, dejar una nota en el índice para el flujo que lo corrige y detenerse.
 - Si una nota de `specification.md` contradice un estándar o el blueprint, se corrige primero ese documento.
 
