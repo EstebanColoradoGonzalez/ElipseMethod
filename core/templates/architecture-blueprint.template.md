@@ -14,6 +14,7 @@ CRITERIOS
 - Es la solución más simple que cumple los requisitos; cada pieza adicional se justifica en un ADR.
 - Cada tecnología tiene su versión y un motivo.
 - Cada componente tiene una sola responsabilidad, y no hay dependencias circulares.
+- Cada contenedor con código propio tiene definida su arquitectura interna, con un ADR.
 - Cada interacción (INT) tiene forma técnica y un componente que la atiende.
 - Cada entidad del modelo tiene un lugar donde se guarda, o se explica por qué no se guarda.
 - Cada RF está asignado a un componente, y cada RNF dice cómo se cumple y cómo se comprueba.
@@ -83,6 +84,10 @@ graph TB
 <!-- Un apartado por contenedor con código propio. "Ofrece" es lo que otros componentes pueden usar. -->
 
 ### 5.1. CON-01: {{contenedor}}
+
+<!-- Cómo se organiza por dentro, según lo habitual en su tecnología. Si algo no aplica, decirlo. -->
+
+**Arquitectura interna:** {{patron_capas_estado_navegacion_y_conexion}} (ADR-{{numero}})
 
 | ID | Componente | Responsabilidad | Ofrece | Depende de | Requisitos |
 |----|------------|-----------------|--------|------------|------------|

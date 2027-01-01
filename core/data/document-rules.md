@@ -34,7 +34,7 @@ Al crear `{documento}` o cambiar su estado, actualizar su fila en el índice en 
 5. Mostrar un resumen del bloque, pedir confirmación y terminar el mensaje ahí. Responder preguntas no es confirmar, tampoco con un "acepto": si las respuestas cambian el bloque, actualizarlo y volver a pedirla. Única excepción: el usuario acepta todo lo recomendado y escribe además que confirma. Entonces se aplica lo aceptado, el bloque queda confirmado y se sigue.
 6. Solo cuando el usuario confirme, agregar el step a `pasos-completados`. Nunca en el mismo turno en que se escribió el bloque.
 
-**Si aparece un error en un documento anterior:** guardar el avance, dejar una nota en el índice para el flujo que lo corrige, detenerse e indicar que se ejecute en un hilo nuevo.
+**Si aparece un error en un documento anterior:** guardar el avance y revisar uno por uno todos los documentos, desde el que tiene el error hasta el actual. Dejar en el índice una nota con lo que falta en cada uno, detenerse y dar los flujos en el orden de su número, cada uno en un hilo nuevo.
 
 ## Aprobar
 
@@ -44,9 +44,9 @@ Al crear `{documento}` o cambiar su estado, actualizar su fila en el índice en 
 4. Si la revisión cambió algo ya confirmado, pedir primero la confirmación de ese cambio, en un mensaje aparte.
 5. Pedir la aprobación explícita del documento completo en un mensaje titulado **Aprobación final**, que diga qué pasa al aprobar. Si el usuario pide cambios, aplicarlos y volver a preguntar.
 6. Con el sí: poner `aprobado` y las fechas, y vaciar `pasos-completados`.
-7. **Si algo ya aprobado cambió,** buscar lo que se apoya en ello y mostrar la lista con su motivo. Con la confirmación del usuario:
+7. **Si algo ya aprobado cambió,** revisar cada documento posterior, sin guiarse por las notas de otro flujo. Preguntar si algo lo contradice y también si le falta algo: un dato que recordar, incluso tras un cierre inesperado, un estado, una interacción, un error o un componente. Mostrar la lista de lo afectado con su motivo. Con la confirmación del usuario:
    - **Documentos posteriores afectados:** pasan a `por-revisar`, con el cambio registrado en sus dudas abiertas.
    - **Historias sin terminar:** vuelven al estado anterior que corresponda.
    - **Historias terminadas:** el mapa pasa a `por-revisar` para agregar una historia nueva. Si el código no cambia, solo se anota en el `changelog.md` de la historia. Si la corrección viene de un bug abierto, no se crea otra historia: el ajuste se hace en la del bug.
 8. Actualizar el índice: estado, fecha, fase, qué sigue y notas ya usadas.
-9. Decir qué flujo sigue y sugerir un hilo nuevo.
+9. Decir qué flujo sigue, que es el del primer documento sin aprobar, y sugerir un hilo nuevo.

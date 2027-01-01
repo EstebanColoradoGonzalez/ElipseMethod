@@ -16,7 +16,7 @@ Completar las secciones 1 a 4: con qué se construye el sistema y en qué piezas
 4. **Versiones y costos:** comprobar en la fuente oficial que la versión tiene soporte y que los límites gratuitos siguen vigentes. Si no se puede, registrarlo como duda.
 5. **Sistemas externos:** para cada uno, qué pasa cuando falla.
 6. **Contenedores y diagrama:** mostrar agentes, contenedores y sistemas externos, con los mismos nombres del texto.
-7. Aplicar "Trabajar un bloque" de las reglas de documento.
+7. Aplicar "Trabajar un bloque" de las reglas de documento. En el resumen, mostrar las versiones principales; si ya hay código, compararlas con las que usa.
 
 ## SAVE CHECKPOINT
 

@@ -12,7 +12,7 @@ Dejar el blueprint aprobado y el índice al día.
 
 1. Revisar cada pieza del diseño y preguntarse qué pasaría si no existiera. Si nada falla, proponer quitarla.
 2. Reescribir la vista general (sección 1) con el diseño final.
-3. Aplicar "Aprobar" de las reglas de documento.
+3. Aplicar "Aprobar" de las reglas de documento. En la aprobación final, mostrar las versiones principales, comparadas con las del código si ya existe, y la arquitectura interna de cada contenedor.
 
 ## SAVE CHECKPOINT
 
