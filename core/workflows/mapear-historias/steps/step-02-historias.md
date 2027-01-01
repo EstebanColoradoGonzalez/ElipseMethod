@@ -11,7 +11,7 @@ Completar las secciones 1, 2 y 4: en qué historias se divide el sistema y qué 
 ## SEQUENCE
 
 1. **Restricciones transversales:** separar los RNF que valen para todas las historias de los que son de una sola.
-2. **Dividir** cada épica en historias que atraviesen el sistema completo, desde quien lo usa hasta los datos.
+2. **Dividir** cada épica en historias que atraviesen el sistema completo, desde quien lo usa hasta los datos. Si varias aplicaciones ofrecen la misma función, preguntar antes de dividir si cada historia las abarca todas o solo una, con sus costos.
 3. **Partir** las que sean grandes: por pasos del recorrido, por variantes, o el caso simple primero y las excepciones después.
 4. **Dependencias:** anotar solo las reales. Si dos historias dependen una de otra, están mal divididas.
 5. **Cobertura:** comprobar que cada requisito tiene una historia y cada historia un requisito.

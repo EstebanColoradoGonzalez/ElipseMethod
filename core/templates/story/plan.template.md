@@ -63,6 +63,8 @@ Los comentarios de esta plantilla no pasan al documento.
 ## 4. Tareas
 
 <!-- En orden de ejecución; las pruebas son parte de cada tarea o una tarea propia. La casilla se marca al terminarla.
+     Si la historia toca varios contenedores con código propio, un subtítulo por contenedor, con numeración continua.
+     Ej.: ### CON-01: Aplicación de escritorio
      Ej.: - [ ] **T1. Guardar la partida**: `src/partidas/guardar.ts`. Cubre: CA-01. Pruebas: QA-01, QA-02. -->
 
 - [ ] **T1. {{tarea}}**: {{archivos}}. Cubre: {{criterios}}. Pruebas: {{casos}}.

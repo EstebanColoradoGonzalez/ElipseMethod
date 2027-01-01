@@ -11,7 +11,7 @@ Dejar un plan completo y aprobado.
 ## SEQUENCE
 
 1. **Enfoque:** describir la solución y sus piezas. Si hay dos caminos con costos distintos, mostrarlos con una recomendación y esperar la elección.
-2. **Tareas:** dividir en pasos ordenados y verificables, con sus archivos, los criterios que cubren y sus pruebas. En un bug, la primera es la prueba que reproduce la falla.
+2. **Tareas:** dividir en pasos ordenados y verificables, con sus archivos, los criterios que cubren y sus pruebas. En un bug, la primera es la prueba que reproduce la falla. Si la historia toca varios contenedores con código propio, agrupar las tareas por contenedor: cada grupo termina probado y se puede construir en un hilo aparte.
 3. **Primera historia:** incluir la preparación del proyecto y los comandos de los estándares.
 4. **Riesgos y dudas:** escribir lo que podría salir mal. Con dudas abiertas, el plan no se aprueba.
 5. **Verificar** los criterios de `{plantilla}` y `checklist.md`, y corregir lo que falle.

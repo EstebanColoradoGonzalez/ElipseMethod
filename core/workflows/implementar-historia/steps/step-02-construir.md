@@ -17,6 +17,7 @@ Para cada tarea, en orden:
 3. **Probar** lo nuevo y lo que pudo verse afectado.
 4. **Si algo falla,** buscar la causa y corregirla. Después de dos intentos sin éxito, mostrar al usuario qué se probó y qué opciones hay.
 5. **Marcar** la tarea en `{plan}` y contar en una línea qué quedó listo.
+6. **Si el plan agrupa las tareas por contenedor,** al terminar cada grupo decir qué quedó listo y ofrecer seguir en un hilo nuevo.
 
 Al terminar, comprobar que cada caso de `qa.md` tiene su prueba, o que el plan dice por qué no.
 
