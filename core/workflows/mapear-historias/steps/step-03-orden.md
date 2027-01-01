@@ -15,6 +15,7 @@ Completar la sección 3: en qué orden se construye y qué se puede hacer al ter
 3. **Ordenar** por dependencias, después por requisitos esenciales, y luego por lo que el usuario quiere o le preocupa.
 4. **Comprobar** que cada historia solo necesita las que están antes.
 5. Aplicar "Trabajar un bloque" de las reglas de documento, diciendo qué se puede hacer al final de cada grupo.
+6. **Numerar:** al confirmar el orden, numerar las historias en ese mismo orden. Una historia con carpeta nunca cambia de número.
 
 ## SAVE CHECKPOINT
 

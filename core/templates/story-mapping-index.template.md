@@ -21,7 +21,7 @@ CRITERIOS
 - La primera historia deja el sistema funcionando de punta a punta con lo mínimo.
 - Los requisitos esenciales se completan antes que los posteriores.
 - No hay fechas, estimaciones ni sprints.
-- Los ID no se repiten ni se reutilizan.
+- Las historias se numeran en el orden de construcción. Los ID no se repiten, y solo cambian los de historias pendientes sin carpeta.
 - Los comentarios de esta plantilla no pasan al documento.
 -->
 
@@ -46,7 +46,8 @@ CRITERIOS
      Estado: pendiente, detallada, planeada o terminada. Manda el index.md de la historia; aquí solo se refleja.
      El ID se enlaza a ./US-NNN-<slug>/index.md cuando la carpeta exista.
      En la épica de estabilización, el ID es BUG-NNN y se enlaza a ../bugs/BUG-NNN-<slug>/index.md.
-     Al dividir una historia, la original conserva su ID con menos alcance y las nuevas toman los números siguientes. -->
+     Al dividir una historia, la original conserva su ID con menos alcance, las nuevas toman los que le siguen
+     y se corren los de las posteriores pendientes. -->
 
 ### EPIC-01: {{epica}}
 
