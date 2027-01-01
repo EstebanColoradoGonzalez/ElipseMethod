@@ -61,6 +61,7 @@ CRITERIOS
 | Recorrer la aplicación | {{script}} |
 
 - **El usuario ejecuta con:** {{herramienta_del_usuario}}
+- **El usuario prueba:** {{en_cada_historia_en_cada_grupo_o_al_final}}. Lo que pueda cambiar el diseño se comprueba siempre antes de cerrar su historia.
 
 ## 2. Nombres
 

@@ -46,6 +46,16 @@ CRITERIOS
 - **En curso:** ninguna
 - **Bug abierto:** ninguno
 
+## Pruebas pendientes
+
+<!-- Lo que un script no puede comprobar y el usuario probará más adelante, según los estándares. Al probarlo, la fila se borra.
+     Sin filas, escribir "Sin pruebas pendientes". Ej.:
+     | Historia | Caso | Dónde se prueba | Pasos |
+     |----------|------|-----------------|-------|
+     | US-003 | QA-04 | En el teléfono | [plan](./domain/stories/US-003-crear-item/plan.md) | -->
+
+Sin pruebas pendientes
+
 ## Para más adelante
 
 <!-- Lo que el usuario menciona antes de tiempo y otro flujo necesitará. Son preferencias o ideas, no decisiones.
