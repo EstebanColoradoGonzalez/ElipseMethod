@@ -43,6 +43,9 @@ CRITERIOS
 ### 1.2. Comandos
 
 <!-- Se ejecutan desde la raíz del proyecto y terminan solos, salvo el de ejecutar.
+     "Verificar todo" ejecuta formato, lint, pruebas y build. "Recorrer la aplicación" la usa como lo haría una persona.
+     Son scripts del proyecto: muestran solo fallas y un resumen, guardan el registro en un archivo
+     y terminan con error si algo falla.
      Si una acción no existe en el proyecto, escribir "No aplica" y el motivo. -->
 
 | Acción | Comando |
@@ -54,6 +57,10 @@ CRITERIOS
 | Pruebas de un archivo | {{comando}} |
 | Todas las pruebas | {{comando}} |
 | Build | {{comando}} |
+| Verificar todo | {{script}} |
+| Recorrer la aplicación | {{script}} |
+
+- **El usuario ejecuta con:** {{herramienta_del_usuario}}
 
 ## 2. Nombres
 
