@@ -14,6 +14,7 @@ Saber desde dónde se empieza y qué limita las opciones. No propone tecnología
 2. En modo nuevo, crear `{documento}` desde `{plantilla}`.
 3. Listar lo que condiciona el diseño: RNF, restricciones, volumen de datos, canales y datos privados.
 4. Preguntar lo que esos documentos no dicen: qué tecnologías conoce el usuario o quiere aprender, cuánto puede gastar al mes y dónde se va a ejecutar el sistema.
+5. Preguntar si tiene proyectos cuya arquitectura quiera seguir. Leerlos antes de proponer y decir qué se toma de ellos y qué cambia.
 
 ## SAVE CHECKPOINT
 

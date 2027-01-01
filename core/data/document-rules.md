@@ -28,7 +28,7 @@ Al crear `{documento}` o cambiar su estado, actualizar su fila en el índice en 
 ## Trabajar un bloque
 
 1. Escribir en el documento lo que ya se sabe por las entradas y las respuestas anteriores.
-2. Preguntar solo lo que falta, con un máximo de tres preguntas por mensaje. Si hay varias respuestas razonables, ofrecer opciones y una recomendación.
+2. Preguntar solo lo que falta, con un máximo de tres preguntas por mensaje. Si hay varias respuestas razonables, ofrecer opciones y una recomendación. Si una opción obliga a corregir otro documento, decirlo en ella; cuando el usuario elija, decir si hace falta o no.
 3. Registrar en "Dudas abiertas" lo que el usuario no sabe o lo que es una hipótesis. No inventar.
 4. Antes de pedir la confirmación, resolver las dudas del bloque que el usuario pueda responder, aunque haga falta otra ronda de preguntas. Si cada pregunta tiene una recomendación y el resto del bloque ya se mostró, ofrecer responder "acepto y confirmo".
 5. Mostrar un resumen del bloque, pedir confirmación y terminar el mensaje ahí. Responder preguntas no es confirmar, tampoco con un "acepto": si las respuestas cambian el bloque, actualizarlo y volver a pedirla. Única excepción: el usuario acepta todo lo recomendado y escribe además que confirma. Entonces se aplica lo aceptado, el bloque queda confirmado y se sigue.

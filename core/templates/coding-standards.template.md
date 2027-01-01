@@ -16,6 +16,7 @@ CRITERIOS
 - Cada regla tiene un ID que no se repite ni se reutiliza.
 - Lo que una herramienta aplica sola no se repite como regla.
 - Las reglas siguen las convenciones habituales del lenguaje elegido, o se explica por qué no.
+- Si varios programas comparten datos, como archivos o mensajes, sus nombres exactos están fijados.
 - Las reglas de dependencias coinciden con los componentes del blueprint.
 - Los comandos corresponden a las tecnologías del blueprint, y hay al menos uno para pruebas y uno para build,
   o se explica por qué no.
