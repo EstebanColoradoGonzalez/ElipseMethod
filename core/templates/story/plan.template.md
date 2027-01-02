@@ -17,7 +17,7 @@ CRITERIOS DEL PLAN
 - Lo que varias tareas necesitan se crea una sola vez.
 - Respeta el blueprint y los estándares. Si alguno está equivocado, se corrige primero ese documento.
 - Cada nota de specification.md está reflejada en una tarea.
-- No agrega nada que la historia no pida.
+- No agrega nada que la historia no pida, salvo lo que pidió el usuario sin cambiar lo que hace el sistema. Esas tareas dicen "pedida por el usuario".
 
 CRITERIOS DEL CIERRE
 - Todas las tareas están marcadas, y las pruebas, el lint y el build terminaron en verde.
