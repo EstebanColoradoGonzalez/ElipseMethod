@@ -17,9 +17,16 @@ Para cada tarea, en orden:
 3. **Probar** lo nuevo y lo que pudo verse afectado. Toda comprobación que se pueda repetir se guarda como script del proyecto, no en una carpeta temporal. Nunca usa datos reales del usuario.
 4. **Si algo falla,** buscar la causa y corregirla. Después de dos intentos sin éxito, mostrar al usuario qué se probó y qué opciones hay.
 5. **Marcar** la tarea en `{plan}` y contar en una línea qué quedó listo.
-6. **Si el plan agrupa las tareas por contenedor,** al terminar cada grupo decir qué quedó listo y ofrecer seguir en un hilo nuevo.
 
-Al terminar, comprobar que cada caso de `qa.md` tiene su prueba, o que el plan dice por qué no.
+Al terminar cada grupo de tareas de un contenedor, o todas si el plan no las agrupa:
+
+1. **Automatizar** lo que se repitió y se repetirá en otras historias, si un script da siempre el mismo resultado y gasta menos que hacerlo paso a paso. Ej.: reunir contexto, compilar y probar, preparar datos, revisar reglas.
+   - Leer `{project-root}/.elipse/skills/crear-skill/SKILL.md` y seguirlo, sin pedir la confirmación previa: el usuario ve el resultado al cerrar.
+   - Si un skill del proyecto ya cubre el tema, ampliarlo. Si falló, quedó desactualizado o mostró más de lo necesario, corregirlo. Crear otro solo si el tema es distinto.
+   - Anotar en "Automatizado" del cierre de `{plan}` qué se creó o cambió y qué pasos reemplaza. Si no hay nada que valga la pena, escribirlo.
+2. **Si quedan grupos,** decir qué quedó listo y ofrecer seguir en un hilo nuevo.
+
+Al terminar todas, comprobar que cada caso de `qa.md` tiene su prueba, o que el plan dice por qué no.
 
 ## SAVE CHECKPOINT
 

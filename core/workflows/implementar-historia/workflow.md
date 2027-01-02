@@ -20,6 +20,7 @@ description: Construye, prueba y revisa una historia o un bug según su plan
 - Marcar cada tarea en el plan en cuanto termina y está probada.
 - Si el plan necesita un cambio pequeño, hacerlo y anotarlo en "Desviaciones". Si cambia el enfoque, el alcance o las dependencias, detenerse y consultar al usuario.
 - Si un documento está equivocado, dejar una nota en el índice para el flujo que lo corrige y detenerse.
+- Automatizar lo que se repite en el desarrollo no amplía el alcance: se hace en el step 2, sin tocar el código del sistema.
 - No hacer commits ni publicar cambios si el usuario no lo pide.
 
 ## INITIALIZATION

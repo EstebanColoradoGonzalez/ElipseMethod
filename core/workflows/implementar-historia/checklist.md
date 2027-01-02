@@ -7,4 +7,5 @@ Los criterios del cierre están en `../../templates/story/plan.template.md`. Ade
 - [ ] No quedaron restos: código comentado, mensajes de depuración ni archivos temporales.
 - [ ] No hay claves ni datos personales reales en el código o las pruebas.
 - [ ] En un bug, la prueba que reproducía la falla ahora pasa.
+- [ ] Lo que se repetirá en otras historias quedó en un skill del proyecto, probado y anotado, o el cierre dice por qué no.
 - [ ] El usuario aceptó el resultado.

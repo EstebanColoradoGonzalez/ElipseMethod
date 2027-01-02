@@ -94,6 +94,7 @@ Los comentarios de esta plantilla no pasan al documento.
 - **Qué se hizo:** {{resumen}}
 - **Desviaciones del plan:** {{desviaciones}} <!-- Si no hay, "Ninguna". -->
 - **Aprendido para las siguientes historias:** {{aprendizaje}} <!-- Si no hay, "Nada que destacar". -->
+- **Automatizado:** {{skills_y_scripts}} <!-- Qué se creó o mejoró y qué pasos reemplaza. Si no hay, "Nada" y el motivo. -->
 
 | Comprobación | Comando | Resultado |
 |--------------|---------|-----------|
