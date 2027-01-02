@@ -4,12 +4,12 @@ ENTRADAS
 
 CRITERIOS
 - Cada estado y fecha coincide con el encabezado del documento. Si no coincide, manda el documento.
-- "Sigue" nombra un solo flujo, y es uno que se puede empezar ya.
-- "Sigue" apunta a lo primero que haya, en este orden: documentos por revisar, según la cadena; bug abierto; próxima historia.
+- "Sigue" nombra un solo flujo, que se puede empezar ya solo con su comando. Se elige con el orden de "Al terminar" de las reglas comunes.
 - Un documento que aún no existe aparece como "sin iniciar", sin enlace ni fecha.
 - No repite contenido de los documentos: solo dice dónde están y cómo van.
 - Todos los flujos lo actualizan al terminar.
-- Cada nota de "Para más adelante" va dirigida a un solo flujo, por su nombre. Si sirve a varios, se escribe una para cada uno. Ese flujo la borra al usarla.
+- "Correcciones pendientes" lleva lo que hay que cambiar en algo ya aprobado; "Para más adelante", solo preferencias e ideas para el futuro.
+- Cada fila de esas dos secciones va dirigida a un solo flujo, por su nombre. Si sirve a varios, se escribe una para cada uno. Se entiende sin la conversación de la que salió. Ese flujo la borra al atenderla.
 - Los comentarios de esta plantilla no pasan al documento.
 -->
 
@@ -55,6 +55,17 @@ CRITERIOS
      | US-003 | QA-04 | En el teléfono | [plan](./domain/stories/US-003-crear-item/plan.md) | -->
 
 Sin pruebas pendientes
+
+## Correcciones pendientes
+
+<!-- Qué hay que cambiar en un documento aprobado o en el plan de una historia, con su motivo y dónde está.
+     Antes de: "ahora", o la historia que no puede empezar sin la corrección. Sin filas, escribir "Sin correcciones pendientes". Ej.:
+     | Qué corregir y por qué | Flujo | Antes de |
+     |------------------------|-------|----------|
+     | El contrato (4.2) no tiene un error para una partida guardada con una versión más nueva. El blueprint (7.2) lo necesita | definir-interfaces | US-014 |
+     | US-003: falta una tarea para el límite de intentos que agregaron los estándares (EST-12) | planear-historia | ahora | -->
+
+Sin correcciones pendientes
 
 ## Para más adelante
 

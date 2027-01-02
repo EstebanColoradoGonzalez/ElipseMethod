@@ -16,7 +16,7 @@ Dejar la definición aprobada y el índice al día.
 
 ## SAVE CHECKPOINT
 
-`{documento}` en `aprobado` y el índice actualizado. Sigue `especificar-requisitos`.
+`{documento}` en `aprobado` y el índice actualizado, con lo que sigue.
 
 ## NEXT
 

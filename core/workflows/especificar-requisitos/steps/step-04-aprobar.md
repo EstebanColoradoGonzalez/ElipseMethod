@@ -15,7 +15,7 @@ Dejar los requisitos aprobados y el índice al día.
 
 ## SAVE CHECKPOINT
 
-`{documento}` en `aprobado` y el índice actualizado. Sigue `modelar-dominio`.
+`{documento}` en `aprobado` y el índice actualizado, con lo que sigue.
 
 ## NEXT
 

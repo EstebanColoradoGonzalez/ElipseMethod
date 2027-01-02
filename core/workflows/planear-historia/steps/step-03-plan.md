@@ -16,8 +16,8 @@ Dejar un plan completo y aprobado.
 4. **Riesgos y dudas:** escribir lo que podría salir mal. Con dudas abiertas, el plan no se aprueba.
 5. **Verificar** los criterios de `{plantilla}` y `checklist.md`, y corregir lo que falle.
 6. **Presentar** en pocas líneas: enfoque, tareas, lo que se crea nuevo y los riesgos. Pedir la aprobación explícita.
-7. Con el sí: pasar el estado a `planeada` con su fecha, vaciar `pasos-completados`, enlazar `plan.md`, agregar una fila en `changelog.md` y actualizar el mapa y el índice.
-8. Decir que sigue `implementar-historia` y sugerir un hilo nuevo.
+7. Con el sí: pasar el estado a `planeada` con su fecha, vaciar `pasos-completados`, enlazar `plan.md`, agregar una fila en `changelog.md` actualizar el mapa y el índice, y borrar de este las correcciones atendidas.
+8. Aplicar "Al terminar" de las reglas comunes.
 
 ## SAVE CHECKPOINT
 

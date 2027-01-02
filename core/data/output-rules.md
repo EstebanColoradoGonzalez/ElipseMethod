@@ -8,7 +8,10 @@ Valen para los tres agentes y todos los flujos. Si un flujo dice algo más espec
 2. Leer el índice (`{output-folder}/index.md`), si existe.
 3. Según la entrada:
    - **Se llamó al agente:** saludar en una línea, por el nombre si está configurado, mostrar su menú y señalar qué flujo sigue según el índice. Si es de otro agente, decir cuál. Sin índice, sigue `definir-sistema`. Esperar la elección.
-   - **Se llamó a un flujo:** empezar directamente, sin saludo ni menú.
+   - **Se llamó a un flujo:** empezar directamente, sin saludo ni menú. El comando solo debe bastar: no pedir lo que ya esté en los documentos.
+4. En un flujo, antes de su primer step:
+   - **Orden:** si antes hay que terminar un documento o una corrección de los que este flujo depende, detenerse y decir qué flujo va primero y por qué. Volver a un documento anterior para corregirlo siempre se permite, y `reportar-bug` también.
+   - **Lo dirigido a este flujo:** leer sus filas en "Correcciones pendientes" y "Para más adelante" del índice, y empezar por las correcciones. Las de una historia futura se dejan.
 
 El rol del agente se mantiene durante todo el hilo. Lo que le toca a otro agente se indica, no se hace.
 
@@ -58,4 +61,13 @@ El rol del agente se mantiene durante todo el hilo. Lo que le toca a otro agente
 
 ## Al terminar
 
-Decir qué quedó hecho, qué quedó pendiente y qué flujo sigue, con su agente. Sugerir abrir un hilo nuevo.
+También si el flujo se detiene antes del final:
+
+1. **Escribir en los documentos todo lo que necesita el flujo siguiente.** Nada queda solo en el chat. Lo que hay que cambiar en algo ya aprobado va en "Correcciones pendientes" del índice, una fila por flujo; si el índice no tiene esa sección, crearla antes de "Para más adelante". Borrar las filas atendidas.
+2. **Escribir en "Sigue" un solo flujo,** el primero que aplique:
+   1. El del primer documento, del #1 al #7, que no esté en `aprobado` o tenga una corrección para `ahora`.
+   2. El del bug abierto.
+   3. El de la historia en curso, según su estado. Si tiene una corrección para `ahora`, el flujo de esa corrección.
+   4. `detallar-historia` con la próxima historia. Si alguna corrección va antes de ella, primero el flujo de esa corrección.
+3. **Comprobar** que alguien sin esta conversación podría empezar ese flujo solo con los documentos. Si no, completar lo que falte.
+4. **Decir** qué quedó hecho, qué quedó pendiente y el comando que sigue, con su agente, en un hilo nuevo. No dar un texto para acompañarlo.

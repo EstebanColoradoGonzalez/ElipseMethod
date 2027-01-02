@@ -17,7 +17,7 @@ Dejar el bug registrado y listo para diagnosticar.
 5. **Verificar** los criterios de la plantilla y `checklist.md`.
 6. **Mostrar** el reporte y pedir confirmación.
 7. Con el sí: escribir la fecha en `reportado`, vaciar `pasos-completados`, agregar una fila en `changelog.md` y poner el bug abierto en el índice.
-8. Decir que sigue `diagnosticar-bug` y sugerir un hilo nuevo.
+8. Aplicar "Al terminar" de las reglas comunes.
 
 ## SAVE CHECKPOINT
 

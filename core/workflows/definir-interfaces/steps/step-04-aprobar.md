@@ -15,7 +15,7 @@ Dejar el contrato aprobado y el índice al día.
 
 ## SAVE CHECKPOINT
 
-`{documento}` en `aprobado` y el índice actualizado. Sigue `disenar-arquitectura`.
+`{documento}` en `aprobado` y el índice actualizado, con lo que sigue.
 
 ## NEXT
 

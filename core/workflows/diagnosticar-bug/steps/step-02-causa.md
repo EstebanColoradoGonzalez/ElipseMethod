@@ -25,5 +25,5 @@ Explicar por qué ocurre la falla y qué corresponde hacer.
 ## NEXT
 
 - **Error de código:** cargar `{nextStepFile}`.
-- **Error en un documento:** dejar una nota en el índice para el flujo que lo corrige, detenerse y decir que, al aprobarse, se retome `diagnosticar-bug`. Si el documento ya se corrigió, cargar `{nextStepFile}`.
+- **Error en un documento:** anotar en el índice una corrección pendiente para `ahora`, dirigida al flujo que lo corrige, detenerse y decir que, al aprobarse, se retome `diagnosticar-bug`. Si el documento ya se corrigió, cargar `{nextStepFile}`.
 - **Funcionalidad nueva o no es un error:** cargar `./step-04-aprobar.md`.

@@ -133,7 +133,10 @@ Un bug está abierto mientras no esté `terminada` ni `descartado`. Si el error 
 - la fase actual (Definir, Diseñar, Mapear o Construir) y qué flujo sigue;
 - los documentos #1 a #7, con enlace, estado y fecha de actualización;
 - el conteo de historias terminadas, la historia en curso y el bug abierto;
-- "Para más adelante": lo que el usuario mencionó antes de tiempo y el flujo al que va dirigido, que lo borra al usarlo.
+- "Correcciones pendientes": qué hay que cambiar en algo ya aprobado, por qué, en qué flujo y antes de qué historia;
+- "Para más adelante": lo que el usuario mencionó antes de tiempo y el flujo al que va dirigido.
+
+Cada flujo borra lo que atiende de las dos últimas.
 
 Se crea al instalar Elipse, y **todos los flujos lo actualizan**. Un documento que aún no existe aparece como `sin iniciar`. Si el índice no coincide con un documento, manda el documento y se corrige el índice.
 

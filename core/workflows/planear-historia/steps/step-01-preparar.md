@@ -17,8 +17,8 @@ Saber qué se planea y desde dónde se empieza. No propone soluciones todavía.
    | Situación | Modo |
    |-----------|------|
    | `detallada`, sin `plan.md` | nuevo |
-   | `detallada`, con `plan.md` | retomar: completar lo que falta o ajustar a lo que cambió en la historia |
-   | `planeada` | corregir: preguntar qué cambia; vuelve a `detallada` |
+   | `detallada`, con `plan.md` | retomar: completar lo que falta y atender las correcciones pendientes |
+   | `planeada` | corregir: lo que pida el usuario y las correcciones pendientes. Si no hay nada, comparar el plan con la plantilla y el `checklist.md` actuales y proponer lo que falte. Preguntar qué cambia solo si tampoco falta nada. Si algo cambia, vuelve a `detallada` |
 
 4. Leer completos `story.md`, `qa.md` y, si existen, `specification.md` y `diagnosis.md`.
 5. Si el plan ya tiene tareas marcadas, conservarlas y revisar solo si el cambio las afecta.

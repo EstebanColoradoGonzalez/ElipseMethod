@@ -21,7 +21,7 @@ Dejar el bug listo para planear, o descartado con su motivo.
    - pasar el estado a `descartado`, con su fecha y su motivo;
    - si era funcionalidad nueva, anotarla en el índice para `especificar-requisitos`.
 5. Vaciar `pasos-completados`, enlazar los archivos nuevos, agregar una fila en el `changelog.md` del bug y actualizar el índice.
-6. Decir qué sigue y sugerir un hilo nuevo: `planear-historia` si hay corrección; si no, lo que indique el índice.
+6. Aplicar "Al terminar" de las reglas comunes.
 
 ## SAVE CHECKPOINT
 
