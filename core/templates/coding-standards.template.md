@@ -45,7 +45,7 @@ CRITERIOS
 <!-- Se ejecutan desde la raíz del proyecto y terminan solos, salvo el de ejecutar.
      "Verificar todo" ejecuta formato, lint, pruebas y build. "Recorrer la aplicación" la usa como lo haría una persona.
      Son scripts del proyecto: muestran solo fallas y un resumen, guardan el registro en un archivo
-     y terminan con error si algo falla.
+     y terminan con error si algo falla. El recorrido permite elegir casos y tiene un modo rápido.
      Si una acción no existe en el proyecto, escribir "No aplica" y el motivo. -->
 
 | Acción | Comando |
@@ -58,8 +58,11 @@ CRITERIOS
 | Todas las pruebas | {{comando}} |
 | Build | {{comando}} |
 | Verificar todo | {{script}} |
-| Recorrer la aplicación | {{script}} |
+| Recorrer la aplicación: casos elegidos | {{script}} |
+| Recorrer la aplicación: modo rápido | {{script}} |
+| Recorrer la aplicación: completo | {{script}} |
 
+- **Tiempo máximo:** verificar, {{tiempo}}; recorrido rápido, {{tiempo}}; recorrido completo, {{tiempo}}.
 - **El usuario ejecuta con:** {{herramienta_del_usuario}}
 - **El usuario prueba:** {{en_cada_historia_en_cada_grupo_o_al_final}}. Lo que pueda cambiar el diseño se comprueba siempre antes de cerrar su historia.
 

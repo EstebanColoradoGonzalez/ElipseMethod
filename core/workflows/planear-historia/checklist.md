@@ -6,4 +6,5 @@ Los criterios de calidad están en `{plantilla}`. Además:
 - [ ] Las tareas se pueden seguir sin conocer esta conversación.
 - [ ] Ninguna tarea necesita algo que se crea en una posterior.
 - [ ] Las dependencias nuevas las aprobó el usuario y están en el blueprint.
+- [ ] Cada caso del recorrido necesita la aplicación real; los demás se prueban sin ella.
 - [ ] No se modificó código.

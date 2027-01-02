@@ -10,7 +10,7 @@ Cerrar la historia con resultados reales y el sí del usuario.
 
 ## SEQUENCE
 
-1. **Ejecutar** todas las pruebas, el lint, el build y los scripts que recorren la aplicación, y esperar a que terminen. Un comando que tarda no es un error: esperar su resultado. Si algo falla, corregirlo y ejecutar todo de nuevo.
+1. **Ejecutar** todas las pruebas, el lint, el build y el recorrido completo de la aplicación, y esperar a que terminen. Si el proyecto tiene integración continua que ejecuta el recorrido, usar su resultado sobre estos mismos cambios; el envío lo hace el usuario. Un comando que tarda no es un error: esperar su resultado. Si algo falla, corregirlo y repetir solo lo que falló; cuando pase, ejecutar todo una vez más. Con algo en rojo, la historia no se cierra.
 2. **Completar el cierre** de `{plan}`: resumen, desviaciones, lo aprendido, resultados y casos sin prueba automática.
 3. **Verificar** los criterios del cierre en la plantilla del plan y `checklist.md`.
 4. **Mostrar al usuario:** qué se construyó, los resultados, los hallazgos que no se aplicaron, los skills creados o mejorados, los archivos que conviene revisar y cómo probarlo a mano. Pedirle solo lo que los scripts no pueden comprobar, con los pasos de la herramienta que usa. Si el usuario prueba más adelante, lo que quede a mano pasa a "Pruebas pendientes" del índice y no impide cerrar.
